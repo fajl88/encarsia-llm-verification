@@ -24,8 +24,8 @@ def build_program_asm(instructions: list[str]) -> str:
     body = "\n".join(f"  {inst}" for inst in instructions)
     return (
         '.section .text\n'
-        ".globl _start\n"
-        "_start:\n"
+        ".globl main\n"
+        "main:\n"
         f"{body}\n"
         "  li a0, 0\n"
         "  ecall\n"
