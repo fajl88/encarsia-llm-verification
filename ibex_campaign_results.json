@@ -1,0 +1,946 @@
+{
+  "records": [
+    {
+      "bug_id": 1,
+      "attempt": 1,
+      "hypothesis": "Exercise diverse decoder ALU opcodes",
+      "candidate": [
+        "addi a0, x0, 1",
+        "xori a1, a0, 7",
+        "andi a2, a1, 3",
+        "slli a3, a2, 2",
+        "srli a4, a3, 1",
+        "srai a5, a4, 1",
+        "or a6, a5, a1",
+        "xor a7, a6, a2"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 1,
+      "attempt": 2,
+      "hypothesis": "Stress branch decode paths",
+      "candidate": [
+        "addi t0, x0, 4",
+        "addi t1, x0, 4",
+        "beq t0, t1, 8",
+        "addi t2, x0, 1",
+        "addi t2, x0, 2",
+        "bne t0, t1, 8",
+        "addi t3, x0, 3",
+        "addi t3, x0, 4"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 1,
+      "attempt": 3,
+      "hypothesis": "Use immediate/upper/jump decode paths",
+      "candidate": [
+        "lui s0, 0x12345",
+        "auipc s1, 0",
+        "addi s1, s1, 12",
+        "jal ra, 8",
+        "addi s2, x0, 1",
+        "addi s2, x0, 2",
+        "jalr x0, ra, 0"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 1,
+      "attempt": 4,
+      "hypothesis": "Exercise CSR decode path",
+      "candidate": [
+        "csrr a0, mstatus",
+        "csrr a1, mie",
+        "csrr a2, mtvec",
+        "csrw mscratch, a0",
+        "csrr a3, mscratch",
+        "addi a4, a3, 1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 1,
+      "attempt": 5,
+      "hypothesis": "Exercise M-extension decode paths",
+      "candidate": [
+        "addi a0, x0, 9",
+        "addi a1, x0, 3",
+        "mul a2, a0, a1",
+        "div a3, a2, a1",
+        "rem a4, a2, a1",
+        "mulh a5, a2, a0"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 2,
+      "attempt": 1,
+      "hypothesis": "Drive IF/ID PC update via jal/jalr",
+      "candidate": [
+        "auipc t0, 0",
+        "jal ra, 8",
+        "addi t1, x0, 1",
+        "addi t1, x0, 2",
+        "addi t2, ra, 0",
+        "jalr x0, t2, 0"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 2,
+      "attempt": 2,
+      "hypothesis": "Drive taken/not-taken branch PCs",
+      "candidate": [
+        "addi t0, x0, 0",
+        "addi t1, x0, 1",
+        "beq t0, t1, 8",
+        "addi t2, x0, 5",
+        "bne t0, t1, 8",
+        "addi t3, x0, 6",
+        "addi t3, x0, 7"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 2,
+      "attempt": 3,
+      "hypothesis": "Exercise backward branch fetch",
+      "candidate": [
+        "addi t0, x0, 3",
+        "addi t1, x0, 0",
+        "addi t1, t1, 1",
+        "blt t1, t0, -4",
+        "addi t2, x0, 9"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 2,
+      "attempt": 4,
+      "hypothesis": "Mix control-flow with load/store",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 42",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "jal ra, 8",
+        "addi t2, t1, 1",
+        "addi t2, t1, 2",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 2,
+      "attempt": 5,
+      "hypothesis": "CSR + branch interaction in IF path",
+      "candidate": [
+        "csrr t0, mepc",
+        "csrr t1, mtvec",
+        "addi t2, x0, 1",
+        "beq t2, x0, 8",
+        "jal ra, 8",
+        "addi t3, x0, 2",
+        "addi t3, x0, 3"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 3,
+      "attempt": 1,
+      "hypothesis": "Toggle 1-bit-like CSR write values",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch",
+        "addi t2, t1, 1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 3,
+      "attempt": 2,
+      "hypothesis": "Rapid CSR read-modify-write",
+      "candidate": [
+        "csrr t0, mstatus",
+        "xori t0, t0, 1",
+        "csrw mstatus, t0",
+        "csrr t1, mstatus",
+        "xori t1, t1, 1",
+        "csrw mstatus, t1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 3,
+      "attempt": 3,
+      "hypothesis": "Alternate writes to two CSRs",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "csrw mie, t0",
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "csrw mie, t0"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 3,
+      "attempt": 4,
+      "hypothesis": "CSR ops mixed with arithmetic",
+      "candidate": [
+        "addi s0, x0, 5",
+        "addi s1, x0, 7",
+        "add s2, s0, s1",
+        "csrw mscratch, s2",
+        "csrr s3, mscratch",
+        "sub s4, s3, s0"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 3,
+      "attempt": 5,
+      "hypothesis": "CSR writes around control flow",
+      "candidate": [
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "beq t0, x0, 8",
+        "addi t1, x0, 2",
+        "csrw mscratch, t1",
+        "csrr t2, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 4,
+      "attempt": 1,
+      "hypothesis": "Enable MIE and write mie to influence irq_pending logic",
+      "candidate": [
+        "csrr t0, mstatus",
+        "ori t0, t0, 8",
+        "csrw mstatus, t0",
+        "addi t1, x0, 128",
+        "csrw mie, t1",
+        "csrr t2, mip"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 4,
+      "attempt": 2,
+      "hypothesis": "Take trap-like control path via ecall",
+      "candidate": [
+        "addi a0, x0, 1",
+        "ecall",
+        "addi a1, x0, 2",
+        "addi a2, a1, 3"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 4,
+      "attempt": 3,
+      "hypothesis": "WFI/interrupt control path activation",
+      "candidate": [
+        "csrr t0, mstatus",
+        "ori t0, t0, 8",
+        "csrw mstatus, t0",
+        "wfi",
+        "addi t1, x0, 3"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 4,
+      "attempt": 4,
+      "hypothesis": "Branch/jump around control signals",
+      "candidate": [
+        "addi t0, x0, 1",
+        "beq t0, x0, 8",
+        "jal ra, 8",
+        "addi t1, x0, 4",
+        "addi t1, x0, 5"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 4,
+      "attempt": 5,
+      "hypothesis": "LSU + ctrl path mixed stress",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 11",
+        "sw t0, 4(sp)",
+        "lw t1, 4(sp)",
+        "ecall",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 5,
+      "attempt": 1,
+      "hypothesis": "Write/read cycle counter CSRs",
+      "candidate": [
+        "csrw mcycle, x0",
+        "csrr t0, mcycle",
+        "addi t1, x0, 5",
+        "add t2, t0, t1",
+        "csrr t3, mcycle"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 5,
+      "attempt": 2,
+      "hypothesis": "Write/read mcycleh and mcycle",
+      "candidate": [
+        "csrw mcycleh, x0",
+        "csrw mcycle, x0",
+        "csrr t0, mcycle",
+        "csrr t1, mcycleh",
+        "add t2, t0, t1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 5,
+      "attempt": 3,
+      "hypothesis": "Back-to-back mcycle writes",
+      "candidate": [
+        "addi t0, x0, 3",
+        "csrw mcycle, t0",
+        "addi t1, x0, 9",
+        "csrw mcycle, t1",
+        "csrr t2, mcycle"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 5,
+      "attempt": 4,
+      "hypothesis": "Counter access with loop",
+      "candidate": [
+        "csrw mcycle, x0",
+        "addi t0, x0, 4",
+        "addi t1, x0, 0",
+        "addi t1, t1, 1",
+        "blt t1, t0, -4",
+        "csrr t2, mcycle"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 5,
+      "attempt": 5,
+      "hypothesis": "Interleave counter writes with ALU",
+      "candidate": [
+        "addi a0, x0, 7",
+        "csrw mcycle, a0",
+        "mul a1, a0, a0",
+        "csrw mcycle, a1",
+        "csrr a2, mcycle"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 6,
+      "attempt": 1,
+      "hypothesis": "Aligned load/store path",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 68",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "addi t2, t1, 1",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 6,
+      "attempt": 2,
+      "hypothesis": "Byte/halfword LSU path",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 127",
+        "sb t0, 1(sp)",
+        "sh t0, 2(sp)",
+        "lb t1, 1(sp)",
+        "lh t2, 2(sp)",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 6,
+      "attempt": 3,
+      "hypothesis": "Misaligned access handling path",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 18",
+        "sw t0, 1(sp)",
+        "lw t1, 1(sp)",
+        "addi t2, t1, 1",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 6,
+      "attempt": 4,
+      "hypothesis": "Sequential LSU requests",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 1",
+        "sw t0, 0(sp)",
+        "sw t0, 4(sp)",
+        "lw t1, 0(sp)",
+        "lw t2, 4(sp)",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 6,
+      "attempt": 5,
+      "hypothesis": "LSU with branch interaction",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 9",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "beq t1, t0, 8",
+        "addi t2, x0, 1",
+        "addi t2, x0, 2",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 7,
+      "attempt": 1,
+      "hypothesis": "Set x11 LSB=1 then write many regs",
+      "candidate": [
+        "addi a1, x0, 1",
+        "addi t0, x0, 5",
+        "addi t1, x0, 6",
+        "add t2, t0, t1",
+        "add s0, t2, a1",
+        "add s1, s0, t1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 7,
+      "attempt": 2,
+      "hypothesis": "Set x11 LSB=0 control case",
+      "candidate": [
+        "addi a1, x0, 2",
+        "addi t0, x0, 7",
+        "addi t1, x0, 8",
+        "add t2, t0, t1",
+        "add s0, t2, a1",
+        "add s1, s0, t1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 7,
+      "attempt": 3,
+      "hypothesis": "Toggle x11 bit0 mid-stream",
+      "candidate": [
+        "addi a1, x0, 1",
+        "addi t0, x0, 3",
+        "add t1, t0, a1",
+        "addi a1, a1, 1",
+        "add t2, t1, a1",
+        "add t3, t2, t0"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 7,
+      "attempt": 4,
+      "hypothesis": "Use x11 in branch/control decisions",
+      "candidate": [
+        "addi a1, x0, 1",
+        "beq a1, x0, 8",
+        "addi t0, x0, 9",
+        "addi a1, x0, 0",
+        "beq a1, x0, 8",
+        "addi t1, x0, 4",
+        "addi t1, x0, 5"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 7,
+      "attempt": 5,
+      "hypothesis": "x11 with memory and writes",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi a1, x0, 1",
+        "sw a1, 0(sp)",
+        "lw t0, 0(sp)",
+        "add t1, t0, a1",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 8,
+      "attempt": 1,
+      "hypothesis": "CSR read after write-enable pulse",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch",
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "csrr t2, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 8,
+      "attempt": 2,
+      "hypothesis": "Consecutive CSR reads without writes",
+      "candidate": [
+        "csrr t0, mstatus",
+        "csrr t1, mstatus",
+        "csrr t2, mstatus",
+        "add t3, t0, t1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 8,
+      "attempt": 3,
+      "hypothesis": "Alternate write/no-write CSR behavior",
+      "candidate": [
+        "addi t0, x0, 3",
+        "csrw mscratch, t0",
+        "addi t1, t0, 1",
+        "csrr t2, mscratch",
+        "csrr t3, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 8,
+      "attempt": 4,
+      "hypothesis": "Multiple CSR destinations",
+      "candidate": [
+        "csrr t0, mie",
+        "csrr t1, mip",
+        "csrw mscratch, t0",
+        "csrr t2, mscratch",
+        "csrw mie, t1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 8,
+      "attempt": 5,
+      "hypothesis": "CSR + arithmetic check pattern",
+      "candidate": [
+        "addi s0, x0, 10",
+        "csrw mscratch, s0",
+        "csrr s1, mscratch",
+        "addi s2, s1, 5",
+        "csrw mscratch, s2",
+        "csrr s3, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 9,
+      "attempt": 1,
+      "hypothesis": "Write-then-read same CSR",
+      "candidate": [
+        "addi t0, x0, 9",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch",
+        "addi t2, t1, 1"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 9,
+      "attempt": 2,
+      "hypothesis": "Two writes then readback",
+      "candidate": [
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "addi t0, x0, 2",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 9,
+      "attempt": 3,
+      "hypothesis": "Write mstatus/mie then read",
+      "candidate": [
+        "csrw mstatus, x0",
+        "csrw mie, x0",
+        "csrr t0, mstatus",
+        "csrr t1, mie"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 9,
+      "attempt": 4,
+      "hypothesis": "CSR writes around branch",
+      "candidate": [
+        "addi t0, x0, 3",
+        "csrw mscratch, t0",
+        "beq t0, x0, 8",
+        "addi t1, x0, 4",
+        "csrw mscratch, t1",
+        "csrr t2, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 9,
+      "attempt": 5,
+      "hypothesis": "CSR write stress with loop",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "addi t0, t0, 1",
+        "csrw mscratch, t0",
+        "addi t0, t0, 1",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch"
+      ],
+      "cmd_rc": 0,
+      "stop_reason": "ok",
+      "success": true,
+      "divergence": false,
+      "divergence_reason": null,
+      "error_line": null
+    },
+    {
+      "bug_id": 10,
+      "attempt": 1,
+      "hypothesis": "Idle-to-active clock-gating transitions",
+      "candidate": [
+        "addi t0, x0, 1",
+        "addi t1, x0, 2",
+        "add t2, t0, t1",
+        "nop",
+        "nop",
+        "add t3, t2, t1"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 10,
+      "attempt": 2,
+      "hypothesis": "WFI and resume behavior",
+      "candidate": [
+        "addi t0, x0, 1",
+        "wfi",
+        "addi t1, t0, 1",
+        "add t2, t1, t0"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 10,
+      "attempt": 3,
+      "hypothesis": "CSR writes that may toggle enables",
+      "candidate": [
+        "csrr t0, mstatus",
+        "ori t0, t0, 8",
+        "csrw mstatus, t0",
+        "csrw mie, t0",
+        "csrr t1, mie"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 10,
+      "attempt": 4,
+      "hypothesis": "Load/store with potential gated domains",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 55",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    },
+    {
+      "bug_id": 10,
+      "attempt": 5,
+      "hypothesis": "Branch-heavy toggling for gated clocks",
+      "candidate": [
+        "addi t0, x0, 3",
+        "addi t1, x0, 0",
+        "addi t1, t1, 1",
+        "blt t1, t0, -4",
+        "addi t2, x0, 9"
+      ],
+      "cmd_rc": 1,
+      "stop_reason": "sim_timeout",
+      "success": false,
+      "divergence": true,
+      "divergence_reason": "sim_success_mismatch,cellift_log_mismatch_or_missing",
+      "error_line": null
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "count": 10,
+  "driver_directory": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver",
+  "host": "ibex",
+  "root": "/home/franc/encarsia/encarsia-meta/out/Injection2",
+  "summaries": {
+    "1": {
+      "attempts": {
+        "propagation": 12,
+        "sensitization": 1
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "propagation_timeout",
+        "propagated": false,
+        "propagation_step_found": -1,
+        "sensitization_step_found": 1,
+        "sensitized": true,
+        "timeout_in_propagation": true,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:14:41.856",
+      "timing_ms": {
+        "preprocess": 1509,
+        "propagation": 542790,
+        "sensitization": 1213,
+        "total": 545542
+      }
+    },
+    "10": {
+      "attempts": {
+        "propagation": 10,
+        "sensitization": 1
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "none",
+        "propagated": true,
+        "propagation_step_found": 11,
+        "sensitization_step_found": 1,
+        "sensitized": true,
+        "timeout_in_propagation": false,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:24:12.657",
+      "timing_ms": {
+        "preprocess": 1336,
+        "propagation": 20453,
+        "sensitization": 1172,
+        "total": 22987
+      }
+    },
+    "2": {
+      "attempts": {
+        "propagation": 10,
+        "sensitization": 6
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "propagation_timeout",
+        "propagated": false,
+        "propagation_step_found": -1,
+        "sensitization_step_found": 6,
+        "sensitized": true,
+        "timeout_in_propagation": true,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 11:47:33.48",
+      "timing_ms": {
+        "preprocess": 1235,
+        "propagation": 425173,
+        "sensitization": 8649,
+        "total": 435110
+      }
+    },
+    "3": {
+      "attempts": {
+        "propagation": 12,
+        "sensitization": 1
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "propagation_timeout",
+        "propagated": false,
+        "propagation_step_found": -1,
+        "sensitization_step_found": 1,
+        "sensitized": true,
+        "timeout_in_propagation": true,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:23:45.266",
+      "timing_ms": {
+        "preprocess": 1600,
+        "propagation": 506965,
+        "sensitization": 1289,
+        "total": 509885
+      }
+    },
+    "4": {
+      "attempts": {
+        "propagation": 8,
+        "sensitization": 9
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "none",
+        "propagated": true,
+        "propagation_step_found": 17,
+        "sensitization_step_found": 9,
+        "sensitized": true,
+        "timeout_in_propagation": false,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:31:56.62",
+      "timing_ms": {
+        "preprocess": 1219,
+        "propagation": 26879,
+        "sensitization": 15161,
+        "total": 43342
+      }
+    },
+    "5": {
+      "attempts": {
+        "propagation": 12,
+        "sensitization": 6
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "propagation_timeout",
+        "propagated": false,
+        "propagation_step_found": -1,
+        "sensitization_step_found": 6,
+        "sensitized": true,
+        "timeout_in_propagation": true,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 11:56:05.915",
+      "timing_ms": {
+        "preprocess": 1460,
+        "propagation": 497431,
+        "sensitization": 8800,
+        "total": 507748
+      }
+    },
+    "6": {
+      "attempts": {
+        "propagation": 10,
+        "sensitization": 6
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "propagation_timeout",
+        "propagated": false,
+        "propagation_step_found": -1,
+        "sensitization_step_found": 6,
+        "sensitized": true,
+        "timeout_in_propagation": true,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:05:30.46",
+      "timing_ms": {
+        "preprocess": 1243,
+        "propagation": 423978,
+        "sensitization": 8372,
+        "total": 433646
+      }
+    },
+    "7": {
+      "attempts": {
+        "propagation": 2,
+        "sensitization": 10
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "none",
+        "propagated": true,
+        "propagation_step_found": 12,
+        "sensitization_step_found": 10,
+        "sensitized": true,
+        "timeout_in_propagation": false,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:15:11.56",
+      "timing_ms": {
+        "preprocess": 1302,
+        "propagation": 4966,
+        "sensitization": 18633,
+        "total": 24990
+      }
+    },
+    "8": {
+      "attempts": {
+        "propagation": 11,
+        "sensitization": 1
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "none",
+        "propagated": true,
+        "propagation_step_found": 12,
+        "sensitization_step_found": 1,
+        "sensitized": true,
+        "timeout_in_propagation": false,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 11:58:12.818",
+      "timing_ms": {
+        "preprocess": 1282,
+        "propagation": 118741,
+        "sensitization": 1070,
+        "total": 121119
+      }
+    },
+    "9": {
+      "attempts": {
+        "propagation": 10,
+        "sensitization": 6
+      },
+      "pass": "verify_miter",
+      "result": {
+        "failure_phase": "propagation_timeout",
+        "propagated": false,
+        "propagation_step_found": -1,
+        "sensitization_step_found": 6,
+        "sensitized": true,
+        "timeout_in_propagation": true,
+        "timeout_in_sensitization": false
+      },
+      "timestamp": "2026-04-17 12:31:07.329",
+      "timing_ms": {
+        "preprocess": 1261,
+        "propagation": 401734,
+        "sensitization": 8364,
+        "total": 411412
+      }
+    }
+  }
+}

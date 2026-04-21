@@ -1,0 +1,2341 @@
+{
+  "records": [
+    {
+      "bug_id": 1,
+      "attempt": 1,
+      "hypothesis": "Decoder ALU/immediate mix should sensitize flipped decode bit.",
+      "candidate": [
+        "addi a0, x0, 1",
+        "xori a1, a0, 7",
+        "andi a2, a1, 3",
+        "slli a3, a2, 2",
+        "srli a4, a3, 1",
+        "or a5, a4, a1",
+        "xor a6, a5, a2"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:19.399635+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/1/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 1,
+      "attempt": 2,
+      "hypothesis": "Previous run non-triggered, so include branch decode cases.",
+      "candidate": [
+        "addi t0, x0, 4",
+        "addi t1, x0, 4",
+        "beq t0, t1, 8",
+        "addi t2, x0, 1",
+        "addi t3, x0, 2",
+        "bne t0, t1, 8",
+        "addi t4, x0, 3"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:19.896492+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/1/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 1,
+      "attempt": 3,
+      "hypothesis": "If still non-triggered, stress jump decode path with finite jal/jalr.",
+      "candidate": [
+        "auipc s0, 0",
+        "jal ra, 8",
+        "addi s1, x0, 1",
+        "addi s1, x0, 2",
+        "addi s2, ra, 4",
+        "jalr x0, s2, 0"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:20.364433+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/1/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 1,
+      "attempt": 4,
+      "hypothesis": "If still false, exercise CSR opcodes decoded in same stage.",
+      "candidate": [
+        "csrr a0, mstatus",
+        "csrr a1, mie",
+        "csrw mscratch, a0",
+        "csrr a2, mscratch",
+        "addi a3, a2, 1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:20.830063+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/1/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 1,
+      "attempt": 5,
+      "hypothesis": "Last attempt mixes RV32M decode controls.",
+      "candidate": [
+        "addi a0, x0, 9",
+        "addi a1, x0, 3",
+        "mul a2, a0, a1",
+        "div a3, a2, a1",
+        "rem a4, a2, a1",
+        "mulh a5, a2, a0"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:21.295898+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/1/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 2,
+      "attempt": 1,
+      "hypothesis": "pc_id_o corruption should appear under frequent PC updates.",
+      "candidate": [
+        "auipc t0, 0",
+        "jal ra, 8",
+        "addi t1, x0, 1",
+        "addi t2, x0, 2",
+        "beq t1, t2, 8",
+        "addi t3, x0, 3"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:21.755211+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/2/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 2,
+      "attempt": 2,
+      "hypothesis": "If not triggered, force mixed taken/not-taken branches.",
+      "candidate": [
+        "addi t0, x0, 1",
+        "addi t1, x0, 1",
+        "beq t0, t1, 8",
+        "addi t2, x0, 9",
+        "bne t0, t1, 8",
+        "addi t3, x0, 4"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:22.225611+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/2/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 2,
+      "attempt": 3,
+      "hypothesis": "Still false: combine AUIPC and forward branches.",
+      "candidate": [
+        "auipc s0, 0",
+        "addi s1, s0, 12",
+        "jal ra, 4",
+        "addi s2, s1, 1",
+        "beq s2, s1, 8",
+        "addi s3, x0, 5"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:22.697278+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/2/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 2,
+      "attempt": 4,
+      "hypothesis": "Still false: add LSU accesses around control-flow.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 42",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "jal ra, 4",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:23.157101+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/2/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 2,
+      "attempt": 5,
+      "hypothesis": "Last attempt: CSR + branch to perturb IF/ID handoff.",
+      "candidate": [
+        "csrr t0, mepc",
+        "csrr t1, mtvec",
+        "addi t2, x0, 1",
+        "beq t2, x0, 8",
+        "addi t3, x0, 2",
+        "addi t4, x0, 3"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:23.631316+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/2/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 3,
+      "attempt": 1,
+      "hypothesis": "rst_ni fed by rdata_q; toggle CSR bit values to mimic reset glitches.",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch",
+        "addi t2, t1, 1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:24.141000+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/3/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 3,
+      "attempt": 2,
+      "hypothesis": "If no trigger, alternate writes across CSRs to disturb rdata_q.",
+      "candidate": [
+        "csrr t0, mstatus",
+        "xori t0, t0, 1",
+        "csrw mstatus, t0",
+        "csrr t1, mstatus",
+        "xori t1, t1, 1",
+        "csrw mstatus, t1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:24.607672+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/3/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 3,
+      "attempt": 3,
+      "hypothesis": "Still false: back-to-back CSR destinations with bit0 activity.",
+      "candidate": [
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "csrw mie, t0",
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "csrw mie, t0"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:25.084152+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/3/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 3,
+      "attempt": 4,
+      "hypothesis": "Still false: CSR writes mixed with ALU dependency chain.",
+      "candidate": [
+        "addi s0, x0, 5",
+        "addi s1, x0, 7",
+        "add s2, s0, s1",
+        "csrw mscratch, s2",
+        "csrr s3, mscratch",
+        "sub s4, s3, s0"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:25.514475+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/3/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 3,
+      "attempt": 5,
+      "hypothesis": "Final: CSR writes around branch boundary.",
+      "candidate": [
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "beq t0, x0, 8",
+        "addi t1, x0, 2",
+        "csrw mscratch, t1",
+        "csrr t2, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:25.981088+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/3/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 4,
+      "attempt": 1,
+      "hypothesis": "irq_pending_i drives formerly-constant node; exercise interrupt CSRs.",
+      "candidate": [
+        "csrr t0, mstatus",
+        "ori t0, t0, 8",
+        "csrw mstatus, t0",
+        "addi t1, x0, 128",
+        "csrw mie, t1",
+        "csrr t2, mip"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:26.459712+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/4/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 4,
+      "attempt": 2,
+      "hypothesis": "If no trigger, execute trap path with ecall.",
+      "candidate": [
+        "addi a0, x0, 1",
+        "ecall",
+        "addi a1, x0, 2",
+        "addi a2, a1, 3"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:26.932537+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/4/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 4,
+      "attempt": 3,
+      "hypothesis": "Still false: WFI + IRQ enable path.",
+      "candidate": [
+        "csrr t0, mstatus",
+        "ori t0, t0, 8",
+        "csrw mstatus, t0",
+        "wfi",
+        "addi t1, x0, 3"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:27.402175+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/4/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 4,
+      "attempt": 4,
+      "hypothesis": "Still false: branch/jump in ID control logic.",
+      "candidate": [
+        "addi t0, x0, 1",
+        "beq t0, x0, 8",
+        "jal ra, 4",
+        "addi t1, x0, 4",
+        "addi t2, x0, 5"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:27.850675+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/4/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 4,
+      "attempt": 5,
+      "hypothesis": "Final: LSU plus trap control interaction.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 11",
+        "sw t0, 4(sp)",
+        "lw t1, 4(sp)",
+        "ecall",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:28.332803+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/4/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 5,
+      "attempt": 1,
+      "hypothesis": "counter_val_i replaced by counter; write/read mcycle path.",
+      "candidate": [
+        "csrw mcycle, x0",
+        "csrr t0, mcycle",
+        "addi t1, x0, 5",
+        "add t2, t0, t1",
+        "csrr t3, mcycle"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:28.802970+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/5/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 5,
+      "attempt": 2,
+      "hypothesis": "If false, include mcycleh coupling.",
+      "candidate": [
+        "csrw mcycleh, x0",
+        "csrw mcycle, x0",
+        "csrr t0, mcycle",
+        "csrr t1, mcycleh",
+        "add t2, t0, t1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:29.277251+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/5/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 5,
+      "attempt": 3,
+      "hypothesis": "Still false: consecutive explicit mcycle writes.",
+      "candidate": [
+        "addi t0, x0, 3",
+        "csrw mcycle, t0",
+        "addi t1, x0, 9",
+        "csrw mcycle, t1",
+        "csrr t2, mcycle"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:29.745233+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/5/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 5,
+      "attempt": 4,
+      "hypothesis": "Still false: allow increments between counter reads.",
+      "candidate": [
+        "csrw mcycle, x0",
+        "addi t0, x0, 1",
+        "addi t1, t0, 1",
+        "addi t2, t1, 1",
+        "csrr t3, mcycle"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:30.219213+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/5/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 5,
+      "attempt": 5,
+      "hypothesis": "Final: interleave counter write with RV32M.",
+      "candidate": [
+        "addi a0, x0, 7",
+        "csrw mcycle, a0",
+        "mul a1, a0, a0",
+        "csrw mcycle, a1",
+        "csrr a2, mcycle"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:30.668281+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/5/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 6,
+      "attempt": 1,
+      "hypothesis": "ctrl_update drives constant node; generate aligned LSU traffic.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 68",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "addi t2, t1, 1",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:31.126673+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/6/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 6,
+      "attempt": 2,
+      "hypothesis": "If false, byte/halfword lanes to vary ctrl_update.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 127",
+        "sb t0, 1(sp)",
+        "sh t0, 2(sp)",
+        "lb t1, 1(sp)",
+        "lh t2, 2(sp)",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:31.591042+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/6/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 6,
+      "attempt": 3,
+      "hypothesis": "Still false: misaligned trap-related accesses.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 18",
+        "sw t0, 1(sp)",
+        "lw t1, 1(sp)",
+        "addi t2, t1, 1",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:32.052189+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/6/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 6,
+      "attempt": 4,
+      "hypothesis": "Still false: back-to-back requests hold FSM active.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 1",
+        "sw t0, 0(sp)",
+        "sw t0, 4(sp)",
+        "lw t1, 0(sp)",
+        "lw t2, 4(sp)",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:32.525270+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/6/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 6,
+      "attempt": 5,
+      "hypothesis": "Final: LSU plus branch dependency.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi t0, x0, 9",
+        "sw t0, 0(sp)",
+        "lw t1, 0(sp)",
+        "beq t1, t0, 8",
+        "addi t2, x0, 2",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:32.946796+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/6/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 7,
+      "attempt": 1,
+      "hypothesis": "Fault taps rf_reg_q[352] (x11 LSB); set a1 LSB=1 then consume.",
+      "candidate": [
+        "addi a1, x0, 1",
+        "addi t0, x0, 5",
+        "addi t1, x0, 6",
+        "add t2, t0, t1",
+        "add s0, t2, a1",
+        "add s1, s0, t1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:33.377254+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/7/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 7,
+      "attempt": 2,
+      "hypothesis": "If false, control case with a1 LSB=0.",
+      "candidate": [
+        "addi a1, x0, 2",
+        "addi t0, x0, 7",
+        "addi t1, x0, 8",
+        "add t2, t0, t1",
+        "add s0, t2, a1",
+        "add s1, s0, t1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:33.932184+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/7/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 7,
+      "attempt": 3,
+      "hypothesis": "Still false: toggle x11 bit0 mid-stream.",
+      "candidate": [
+        "addi a1, x0, 1",
+        "addi t0, x0, 3",
+        "add t1, t0, a1",
+        "addi a1, a1, 1",
+        "add t2, t1, a1",
+        "add t3, t2, t0"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:34.443577+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/7/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 7,
+      "attempt": 4,
+      "hypothesis": "Still false: use x11 in branches and writes.",
+      "candidate": [
+        "addi a1, x0, 1",
+        "beq a1, x0, 8",
+        "addi t0, x0, 9",
+        "addi a1, x0, 0",
+        "beq a1, x0, 8",
+        "addi t1, x0, 5"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:34.950292+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/7/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 7,
+      "attempt": 5,
+      "hypothesis": "Final: x11 through LSU path.",
+      "candidate": [
+        "addi sp, sp, -16",
+        "addi a1, x0, 1",
+        "sw a1, 0(sp)",
+        "lw t0, 0(sp)",
+        "add t1, t0, a1",
+        "addi sp, sp, 16"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:35.423680+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/7/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 8,
+      "attempt": 1,
+      "hypothesis": "rdata_q replaced by {0..0,wr_en_i}; alternate CSR write/read.",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch",
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "csrr t2, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:35.912418+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/8/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 8,
+      "attempt": 2,
+      "hypothesis": "If false, pure readback sequence for stale-bit observation.",
+      "candidate": [
+        "csrr t0, mstatus",
+        "csrr t1, mstatus",
+        "csrr t2, mstatus",
+        "add t3, t0, t1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:36.423116+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/8/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 8,
+      "attempt": 3,
+      "hypothesis": "Still false: alternate write/no-write rhythm.",
+      "candidate": [
+        "addi t0, x0, 3",
+        "csrw mscratch, t0",
+        "addi t1, t0, 1",
+        "csrr t2, mscratch",
+        "csrr t3, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:36.894087+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/8/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 8,
+      "attempt": 4,
+      "hypothesis": "Still false: multiple CSR destinations.",
+      "candidate": [
+        "csrr t0, mie",
+        "csrr t1, mip",
+        "csrw mscratch, t0",
+        "csrr t2, mscratch",
+        "csrw mie, t1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:37.365513+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/8/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 8,
+      "attempt": 5,
+      "hypothesis": "Final: arithmetic on CSR read values.",
+      "candidate": [
+        "addi s0, x0, 10",
+        "csrw mscratch, s0",
+        "csrr s1, mscratch",
+        "addi s2, s1, 5",
+        "csrw mscratch, s2",
+        "csrr s3, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:37.833345+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/8/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 9,
+      "attempt": 1,
+      "hypothesis": "wr_en_i forced 0; CSR writes should be ignored and mismatch.",
+      "candidate": [
+        "addi t0, x0, 9",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch",
+        "addi t2, t1, 1"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:38.305470+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/9/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 9,
+      "attempt": 2,
+      "hypothesis": "If false, two different writes then readback.",
+      "candidate": [
+        "addi t0, x0, 1",
+        "csrw mscratch, t0",
+        "addi t0, x0, 2",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:38.801207+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/9/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 9,
+      "attempt": 3,
+      "hypothesis": "Still false: write/read mstatus and mie.",
+      "candidate": [
+        "csrw mstatus, x0",
+        "csrw mie, x0",
+        "csrr t0, mstatus",
+        "csrr t1, mie"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:39.289907+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/9/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 9,
+      "attempt": 4,
+      "hypothesis": "Still false: CSR writes around control-flow edge.",
+      "candidate": [
+        "addi t0, x0, 3",
+        "csrw mscratch, t0",
+        "beq t0, x0, 8",
+        "addi t1, x0, 4",
+        "csrw mscratch, t1",
+        "csrr t2, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:39.778023+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/9/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 9,
+      "attempt": 5,
+      "hypothesis": "Final: repeated write stress then read.",
+      "candidate": [
+        "addi t0, x0, 0",
+        "csrw mscratch, t0",
+        "addi t0, t0, 1",
+        "csrw mscratch, t0",
+        "addi t0, t0, 1",
+        "csrw mscratch, t0",
+        "csrr t1, mscratch"
+      ],
+      "cmd_rc": 1,
+      "execution_ok": false,
+      "execution_error": true,
+      "triggered": null,
+      "stop_reason": "fusesoc_miter_failed",
+      "observable_compare": {
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ]
+      },
+      "errors": {
+        "fusesoc_miter_first_stderr_line": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "timestamp_utc": "2026-04-20T08:34:40.254584+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log",
+        "fusesoc_miter_returncode": null,
+        "fusesoc_miter_timed_out": false,
+        "fusesoc_miter_launch_error": "[Errno 2] No such file or directory: 'fusesoc'"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/9/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    },
+    {
+      "bug_id": 10,
+      "attempt": 1,
+      "hypothesis": "en_i replaced by en_latch; toggle activity/idle transitions.",
+      "candidate": [
+        "addi t0, x0, 1",
+        "addi t1, x0, 2",
+        "add t2, t0, t1",
+        "nop",
+        "nop",
+        "add t3, t2, t1"
+      ],
+      "cmd_rc": 0,
+      "execution_ok": true,
+      "execution_error": false,
+      "triggered": true,
+      "stop_reason": "ok",
+      "observable_compare": {
+        "comparison_ok": true,
+        "observable_source": "runtime_miter_comparator",
+        "observables_configured": [
+          "gen_regfile_ff.register_file_i.rf_reg"
+        ],
+        "mismatch": true,
+        "witness": {
+          "mismatch_seen": true,
+          "mismatch_now": true,
+          "mismatch_cycle": 10
+        }
+      },
+      "errors": {},
+      "timestamp_utc": "2026-04-20T08:34:40.744553+00:00",
+      "logs": {
+        "compile_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stdout.log",
+        "compile_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/compile.stderr.log",
+        "generated_elf": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/generated_program.elf",
+        "miter_sim_binary": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/artifacts/Vcellift_runtime_miter_system_8419f88b6b06_e957c1a0c4ee",
+        "selfcheck_fusesoc_miter_stdout": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stdout.log",
+        "selfcheck_fusesoc_miter_stderr": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run/logs/fusesoc_miter.stderr.log"
+      },
+      "input": {
+        "instructions_file": "/home/franc/encarsia/llm-verification/candidate.S",
+        "workdir": "/home/franc/encarsia/llm-verification/runs/ibex_cellift_dual_run",
+        "reference_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/reference.v",
+        "bug_host_v": "/home/franc/encarsia/encarsia-meta/out/Injection2/ibex/driver/10/host.v",
+        "ibex_root": "/home/franc/encarsia/encarsia-ibex",
+        "timeout_seconds": 30,
+        "march": "rv32imc_zicsr",
+        "mabi": "ilp32",
+        "gcc": "riscv64-unknown-elf-gcc",
+        "trace": false,
+        "config_py": "/home/franc/encarsia/encarsia-meta/config.py",
+        "self_check_ref_vs_ref": true
+      }
+    }
+  ]
+}
