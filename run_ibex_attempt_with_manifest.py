@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one Ibex miter attempt with enforced preflight and manifest output."""
+"""Run one Ibex miter attempt with manifest output."""
 
 from __future__ import annotations
 
@@ -15,8 +15,6 @@ from pathlib import Path
 
 WORKSPACE_ROOT = Path("/home/franc/encarsia")
 VENV_BIN = WORKSPACE_ROOT / "encarsia-venv/bin"
-EXPECTED_PYTHON = str(VENV_BIN / "python3")
-EXPECTED_FUSESOC = str(VENV_BIN / "fusesoc")
 SIM_SCRIPT = WORKSPACE_ROOT / "llm-verification/simulate_ibex_cellift_dual.py"
 
 
@@ -35,7 +33,11 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--gcc", default="riscv64-unknown-elf-gcc")
     p.add_argument("--march", default="rv32imc_zicsr")
     p.add_argument("--timeout-seconds", default=30, type=int)
-    p.add_argument("--self-check-ref-vs-ref", action="store_true")
+    p.add_argument(
+        "--self-check-ref-vs-ref",
+        action="store_true",
+        help="Optional: build/run ref-vs-ref control (extra build time); omit for normal attempts.",
+    )
     p.add_argument("--build-sim-if-missing", action="store_true")
     p.add_argument("--prior-attempt-ref", default="")
     p.add_argument("--delta-from-prior", default="")
@@ -52,25 +54,17 @@ def write_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def preflight() -> tuple[bool, dict]:
-    details: dict = {}
-    details["python_path"] = sys.executable
-    details["fusesoc_path"] = shutil.which("fusesoc") or ""
-    try:
-        import mako  # type: ignore
+def resolve_sim_python() -> str:
+    """Prefer workspace venv so the child sim always uses the right interpreter."""
+    p = VENV_BIN / "python3"
+    return str(p) if p.is_file() else sys.executable
 
-        details["mako_ok"] = True
-        details["mako_version"] = getattr(mako, "__version__", "unknown")
-    except Exception as exc:
-        details["mako_ok"] = False
-        details["mako_error"] = str(exc)
 
-    ok = (
-        details["python_path"] == EXPECTED_PYTHON
-        and details["fusesoc_path"] == EXPECTED_FUSESOC
-        and details["mako_ok"] is True
-    )
-    return ok, details
+def runtime_paths_record() -> dict:
+    return {
+        "python_path": resolve_sim_python(),
+        "fusesoc_path": shutil.which("fusesoc") or "",
+    }
 
 
 def main() -> int:
@@ -83,7 +77,8 @@ def main() -> int:
     manifest_path = workdir / "attempt_manifest.json"
     result_path = workdir / "result.json"
 
-    preflight_ok, pf = preflight()
+    sim_py = resolve_sim_python()
+    runtime_paths = runtime_paths_record()
     if not instructions.is_file():
         write_json(
             result_path,
@@ -99,7 +94,7 @@ def main() -> int:
         return 1
 
     cmd = [
-        sys.executable,
+        sim_py,
         str(SIM_SCRIPT),
         "--instructions",
         str(instructions),
@@ -130,36 +125,13 @@ def main() -> int:
         "workdir": str(workdir),
         "command_exact": " ".join(cmd),
         "candidate_sha256": sha256_file(instructions),
-        "python_path": pf.get("python_path", ""),
-        "fusesoc_path": pf.get("fusesoc_path", ""),
+        "python_path": runtime_paths.get("python_path", sim_py),
+        "fusesoc_path": runtime_paths.get("fusesoc_path", ""),
         "prior_attempt_ref": args.prior_attempt_ref,
         "delta_from_prior": args.delta_from_prior,
-        "preflight": pf,
+        "sim_python_used": sim_py,
     }
     write_json(manifest_path, manifest)
-
-    if not preflight_ok:
-        write_json(
-            result_path,
-            {
-                "execution_ok": False,
-                "execution_error": True,
-                "triggered": None,
-                "stop_reason": "environment_blocked",
-                "errors": {
-                    "preflight": {
-                        "expected_python": EXPECTED_PYTHON,
-                        "expected_fusesoc": EXPECTED_FUSESOC,
-                        "actual_python": pf.get("python_path"),
-                        "actual_fusesoc": pf.get("fusesoc_path"),
-                        "mako_ok": pf.get("mako_ok"),
-                        "mako_error": pf.get("mako_error", ""),
-                    }
-                },
-            },
-        )
-        print(str(result_path))
-        return 1
 
     env = dict(os.environ)
     env["CELLIFT_DESIGN_PROCESSING_ROOT"] = str(WORKSPACE_ROOT / "encarsia-cellift/design-processing")
