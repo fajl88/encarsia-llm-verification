@@ -62,6 +62,99 @@ def parse_args() -> argparse.Namespace:
     return p.parse_args()
 
 
+def classify_instruction(inst: str) -> tuple[str | None, str | None]:
+    token = inst.strip().split()
+    if not token:
+        return None, None
+    op = token[0].lower()
+    branch_ops = {"beq", "bne", "blt", "bge", "bltu", "bgeu"}
+    load_ops = {"lb", "lh", "lw", "lbu", "lhu"}
+    store_ops = {"sb", "sh", "sw"}
+    csr_ops = {
+        "csrrw",
+        "csrrs",
+        "csrrc",
+        "csrrwi",
+        "csrrsi",
+        "csrrci",
+        "csrw",
+        "csrs",
+        "csrc",
+        "csrr",
+    }
+    muldiv_ops = {"mul", "mulh", "mulhsu", "mulhu", "div", "divu", "rem", "remu"}
+    alu_reg_ops = {
+        "add",
+        "sub",
+        "sll",
+        "slt",
+        "sltu",
+        "xor",
+        "srl",
+        "sra",
+        "or",
+        "and",
+        "andn",
+        "orn",
+        "xnor",
+        "max",
+        "maxu",
+        "min",
+        "minu",
+    }
+    alu_imm_ops = {"addi", "slti", "sltiu", "xori", "ori", "andi", "slli", "srli", "srai"}
+    if op in branch_ops:
+        return "branch", "branch"
+    if op == "jal":
+        return "jal", "jal"
+    if op == "jalr":
+        return "jalr", "jalr"
+    if op in load_ops:
+        return "load", "load"
+    if op in store_ops:
+        return "store", "store"
+    if op in csr_ops:
+        return "csr", "csr"
+    if op in muldiv_ops:
+        return "muldiv", "muldiv"
+    if op in alu_imm_ops:
+        return "alu_imm", "alu_imm"
+    if op in alu_reg_ops:
+        return "alu_reg", "alu_reg"
+    if op in {"auipc", "lui"}:
+        return "u_type", "u_type"
+    if op in {"ecall", "ebreak", "mret", "wfi"}:
+        return "system", "system"
+    return "other", None
+
+
+def collect_instruction_feedback(instruction_lines: list[str]) -> tuple[list[str], dict[str, int]]:
+    opcode_classes: set[str] = set()
+    event_counts: dict[str, int] = {
+        "branch": 0,
+        "jal": 0,
+        "jalr": 0,
+        "load": 0,
+        "store": 0,
+        "csr": 0,
+        "muldiv": 0,
+        "alu_imm": 0,
+        "alu_reg": 0,
+        "u_type": 0,
+        "system": 0,
+        "other": 0,
+    }
+    for inst in instruction_lines:
+        cls, event_key = classify_instruction(inst)
+        if cls is not None:
+            opcode_classes.add(cls)
+        if event_key is not None and event_key in event_counts:
+            event_counts[event_key] += 1
+        elif cls == "other":
+            event_counts["other"] += 1
+    return sorted(opcode_classes), event_counts
+
+
 def file_sha256(path: Path) -> str | None:
     if not path.is_file():
         return None
@@ -348,11 +441,15 @@ def main() -> int:
             "self_check_ref_vs_ref": args.self_check_ref_vs_ref,
         },
         "instruction_count": 0,
+        "opcode_classes_seen": [],
+        "event_counts": {},
+        "path_sensitized": "unknown",
         "compile_ok": False,
         "triggered": None,
         "execution_ok": False,
         "execution_error": False,
         "observable_compare": {},
+        "internal_probe_compare": {},
         "observable_source": str(config_py),
         "controls": {},
         "miter_run": {},
@@ -444,6 +541,9 @@ def main() -> int:
     # compile
     instruction_lines = parse_instruction_lines(instructions_file)
     result["instruction_count"] = len(instruction_lines)
+    opcode_classes, event_counts = collect_instruction_feedback(instruction_lines)
+    result["opcode_classes_seen"] = opcode_classes
+    result["event_counts"] = event_counts
     if not instruction_lines:
         result["execution_error"] = True
         result["stop_reason"] = "empty_instruction_list"
@@ -595,6 +695,7 @@ def main() -> int:
         else:
             result["stop_reason"] = "sim_miter_failed"
         result["errors"]["miter_sim_stderr"] = first_nonempty_line(miter_se)
+        result["path_sensitized"] = "unknown"
         write_result()
         print(str(result_path))
         return 1
@@ -604,13 +705,29 @@ def main() -> int:
         result["execution_error"] = True
         result["stop_reason"] = "missing_miter_result"
         result["errors"]["miter_result"] = "Missing mismatch_seen in cellift_runtime_miter_result.json"
+        result["path_sensitized"] = "unknown"
         write_result()
         print(str(result_path))
         return 1
 
     result["execution_ok"] = True
     mismatch = bool(parsed.get("mismatch_seen"))
+    probe_mismatch = bool(parsed.get("probe_mismatch_seen", False))
     result["triggered"] = mismatch
+    result["internal_probe_compare"] = {
+        "comparison_ok": True,
+        "probe_source": "runtime_miter_internal_probes",
+        "mismatch_seen": probe_mismatch,
+        "mismatch_now": bool(parsed.get("probe_mismatch_now", False)),
+        "mismatch_cycle": int(parsed.get("probe_mismatch_cycle", 0)),
+        "probe_groups": [
+            "instr_bus",
+            "data_bus",
+            "timer_irq",
+            "core_alert_sleep",
+        ],
+    }
+    result["path_sensitized"] = True if probe_mismatch else False
     result["observable_compare"] = {
         "comparison_ok": True,
         "observable_source": "runtime_miter_comparator",

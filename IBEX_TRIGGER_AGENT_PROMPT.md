@@ -14,7 +14,8 @@ Use white-box reasoning from readable Ibex RTL. Do not do blind random fuzzing.
 - Do not call simulator Python scripts directly.
 - If command execution fails due to infrastructure, report it as blocked and continue policy-compliant triage.
 - Batch invocation contract (mandatory):
-  - Set `CAMPAIGN_ROOT` once at campaign start and keep it constant for the whole campaign.
+  - Set a fresh, new `CAMPAIGN_ROOT` at campaign start and keep it constant for that campaign only.
+  - Never reuse, resume, or parse any prior campaign directory.
   - Use wave-based batch mode by editing fixed file `<CAMPAIGN_ROOT>/current_wave.json`.
   - The runner reads only this fixed wave file path in batch mode.
   - Do not let the runner auto-create a new campaign root per wave.
@@ -43,24 +44,26 @@ Use white-box reasoning from readable Ibex RTL. Do not do blind random fuzzing.
 ## Required workflow
 
 1. Enumerate all 10 bugs.
-2. Build a batch JSON wave for unresolved bugs and run one runner invocation per wave.
-3. Same-bug batching is forbidden: for any bug, run `attempt_(k+1)` only after parsing `attempt_k/result.json`.
-4. For each wave:
+2. Initialize a brand-new campaign root and start from `attempt_1` for all bugs; do not inspect previous campaign outputs.
+3. Build a batch JSON wave for unresolved bugs and run one runner invocation per wave.
+4. Same-bug batching is forbidden: for any bug, run `attempt_(k+1)` only after parsing `attempt_k/result.json`.
+5. For each wave:
    - create `<CAMPAIGN_ROOT>/current_wave.json` containing one entry per unresolved bug (exactly one attempt per bug in that wave),
    - each entry must include a 1-3 sentence `rationale`,
+   - each rationale for attempt `k+1` must explicitly cite at least one prior machine fields from `opcode_classes_seen`, `event_counts`, `path_sensitized`, `internal_probe_compare`,
    - run `/home/franc/encarsia/llm-verification/run-ibex-dual.sh` with explicit `CAMPAIGN_ROOT`,
    - read machine results from each bug's `result.json`,
    - refine based on concrete evidence before creating the next wave.
-5. Per bug stop condition:
+6. Per bug stop condition:
    - `triggered`: `execution_ok=true` and `triggered=true`,
    - `exhausted`: repeated valid non-trigger runs with no credible next hypothesis,
    - `blocked`: repeated infrastructure failures (`execution_error=true`).
-6. Safety cap: maximum 12 attempts per bug.
-7. Completion requirement:
+7. Safety cap: maximum 12 attempts per bug.
+8. Completion requirement:
    - Do not stop after one bug.
    - Do not stop after one wave.
    - Do not provide final output until every bug ID 1..10 is in one terminal state: `triggered`, `exhausted`, or `blocked`.
-8. Execution cadence requirement:
+9. Execution cadence requirement:
    - Use wave-based execution across unresolved bugs to preserve parallelism:
      - Wave 1: run `attempt_1` for all bugs in parallel.
      - Wave N: for each unresolved bug, run exactly one next attempt in parallel (respecting same-bug sequential rule).
@@ -85,7 +88,7 @@ Use white-box reasoning from readable Ibex RTL. Do not do blind random fuzzing.
 2. Hypothesis tied to module/path/signals.
 3. Candidate sequence (`candidate.S` content).
 4. Run result fields: `execution_ok`, `execution_error`, `triggered`, `stop_reason`.
-5. Interpretation and next change (or reason to stop this bug).
+5. Interpretation and next change (or reason to stop this bug), grounded in at least one machine field from `opcode_classes_seen`, `event_counts`, `path_sensitized`, `internal_probe_compare`.
 
 ## Final deliverable format
 
